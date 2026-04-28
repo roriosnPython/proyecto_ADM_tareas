@@ -1,0 +1,162 @@
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.8);
+}
+
+/* ================= HERO ================= */
+.hero {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #f8f9fc, #ffffff);
+}
+
+/* ================= TITULOS ================= */
+.highlight {
+    color: #6a5cff;
+}
+
+/* ================= BOTONES ================= */
+.btn-primary {
+    background: linear-gradient(135deg, #6a5cff, #8f6bff);
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 10px 25px rgba(106,92,255,0.4);
+}
+
+/* ================= CARDS GENERALES ================= */
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0px 20px 40px rgba(0,0,0,0.08);
+}
+
+/* ================= CTA ================= */
+.cta {
+    background: linear-gradient(135deg, #6a5cff, #8f6bff);
+    border-radius: 20px;
+    margin: 50px auto;
+    max-width: 1100px;
+}
+
+/* ================= NAV LINKS ================= */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: #6a5cff;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ================================================= */
+/* 🔥 PRICING PRO (LO NUEVO QUE TE FALTABA) */
+/* ================================================= */
+
+/* CONTENEDOR PLAN */
+.pricing {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+/* EFECTO HOVER MÁS SUAVE PARA PRICING */
+.pricing:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 25px 50px rgba(0,0,0,0.1);
+}
+
+/* PLAN DESTACADO (PRO) */
+.featured {
+    border: 2px solid #6a5cff;
+    transform: scale(1.05);
+    position: relative;
+}
+
+/* BADGE */
+.featured .badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+}
+
+/* PLAN PREMIUM */
+.premium {
+    background: linear-gradient(135deg, #6a5cff, #8f6bff);
+    color: white;
+}
+
+/* BOTÓN PREMIUM */
+.premium .btn {
+    background: white;
+    color: #000;
+    border: none;
+}
+
+.premium .btn:hover {
+    background: #f1f1f1;
+}
+
+/* PRECIO */
+.price {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* LISTAS */
+.pricing ul {
+    padding-left: 0;
+}
+
+.pricing li {
+    margin-bottom: 10px;
+}
+
+/* TEXTO PEQUEÑO */
+.pricing .small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* ================================================= */
+/* 🔥 ANIMACIONES SUAVES EXTRA */
+/* ================================================= */
+
+* {
+    transition: all 0.2s ease-in-out;
+}
+
+/* HOVER EN FILAS (si agregas tablas después) */
+.table tbody tr:hover {
+    background-color: #f1f5f9;
+}

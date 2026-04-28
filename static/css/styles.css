@@ -1,0 +1,192 @@
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ecebff, #f5f7fb);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= LAYOUT ================= */
+.layout {
+    display: flex;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    flex-grow: 1;
+    margin-left: 250px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+
+    background: linear-gradient(180deg, #1f1f2e, #2b2b40);
+    color: white;
+    padding: 20px;
+
+    transition: all 0.3s ease;
+}
+
+/* colapsado */
+.sidebar.collapsed {
+    width: 80px;
+    overflow: hidden;
+}
+
+/* ================= ICONOS ================= */
+.sidebar i {
+    font-size: 18px;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* ocultar texto */
+.sidebar.collapsed span,
+.sidebar.collapsed h4,
+.sidebar.collapsed small {
+    display: none;
+}
+
+/* centrar iconos */
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding-left: 0;
+}
+
+/* ================= LINKS ================= */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: #2c2c3e;
+    border-radius: 6px;
+    padding-left: 12px;
+    color: white;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    border-bottom: 1px solid #e5e7eb;
+    background: white;
+}
+
+/* ================= CARDS ================= */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= TABLAS ================= */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5f9;
+    transform: scale(1.01);
+}
+
+/* ================= BOTONES ================= */
+.btn-primary {
+    background-color: #6366f1;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ================= BADGES ================= */
+.badge {
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+/* ================= INPUT ================= */
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+}
+
+/* ================= ANIMACIONES ================= */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TOGGLE ================= */
+.main-content.collapsed {
+    margin-left: 80px !important;
+}
+
+.toggle-btn {
+    background: #2c2c3e;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    padding: 5px 10px;
+    transition: 0.2s;
+}
+
+.toggle-btn:hover {
+    background: #3a3a55;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+    }
+
+}

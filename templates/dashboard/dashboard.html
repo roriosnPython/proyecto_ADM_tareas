@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid fade-in">
+
+    <!-- HEADER + FILTRO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h4 class="fw-bold">Dashboard</h4>
+            <p class="text-muted">Resumen general de tu equipo</p>
+        </div>
+
+        <!-- 📁 FILTRO POR PROYECTO -->
+        <form method="GET">
+            <select name="project" class="form-select" onchange="this.form.submit()">
+
+                <option value="">Todos los proyectos</option>
+
+                {% for project in projects %}
+                <option value="{{ project.id }}"
+                {% if project.id|stringformat:"s" == selected_project %}selected{% endif %}>
+                    {{ project.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </form>
+
+    </div>
+
+    <!-- 📊 KPIs -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h6 class="text-muted">Total</h6>
+                <h3>{{ total_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h6 class="text-muted">Pendientes</h6>
+                <h3 class="text-warning">{{ pending_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h6 class="text-muted">En progreso</h6>
+                <h3 class="text-primary">{{ progress_tasks }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h6 class="text-muted">Completadas</h6>
+                <h3 class="text-success">{{ completed_tasks }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 📈 MÉTRICAS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="text-muted">Progreso general</h6>
+                <h3>{{ completion_rate|default:0 }}%</h3>
+
+                <div class="progress mt-2">
+                    <div class="progress-bar 
+                        {% if completion_rate < 40 %}bg-danger
+                        {% elif completion_rate < 70 %}bg-warning
+                        {% else %}bg-success
+                        {% endif %}
+                    "
+                    style="width: {{ completion_rate|default:0 }}%">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="text-muted">Tareas atrasadas</h6>
+                <h3 class="text-danger">{{ overdue_tasks }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 📋 TAREAS -->
+    <div class="card p-3 mb-4">
+
+        <div class="d-flex justify-content-between mb-3">
+            <h5 class="fw-bold">Tareas recientes</h5>
+
+            {% if request.user.is_manager %}
+            <a href="{% url 'create_task' %}" class="btn btn-primary">
+                + Nueva tarea
+            </a>
+            {% endif %}
+        </div>
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Proyecto</th>
+                    <th>Asignado</th>
+                    <th>Estado</th>
+                    <th>Prioridad</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+
+                    <td>{{ task.title }}</td>
+
+                    <!-- 📁 proyecto -->
+                    <td>
+                        {{ task.project.name|default:"Sin proyecto" }}
+                    </td>
+
+                    <td>{{ task.assignee.username }}</td>
+
+                    <!-- 🔄 ESTADO -->
+                    <td>
+                        <form method="POST" action="{% url 'change_task_status' task.id %}">
+                            {% csrf_token %}
+                            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+
+                                <option value="pending"
+                                {% if task.status == 'pending' %}selected{% endif %}>
+                                Pendiente
+                                </option>
+
+                                <option value="progress"
+                                {% if task.status == 'progress' %}selected{% endif %}>
+                                En progreso
+                                </option>
+
+                                <option value="completed"
+                                {% if task.status == 'completed' %}selected{% endif %}>
+                                Completado
+                                </option>
+
+                            </select>
+                        </form>
+                    </td>
+
+                    <!-- 🎯 PRIORIDAD -->
+                    <td>
+                        <span class="badge 
+                        {% if task.priority == 'high' %}bg-danger
+                        {% elif task.priority == 'medium' %}bg-warning text-dark
+                        {% else %}bg-secondary
+                        {% endif %}
+                        ">
+                            {{ task.priority }}
+                        </span>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- 👥 RENDIMIENTO -->
+    {% if request.user.is_manager %}
+    <div class="card p-3">
+
+        <h5 class="fw-bold mb-3">Rendimiento del equipo</h5>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Empleado</th>
+                    <th>Total</th>
+                    <th>Completadas</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for emp in employee_performance %}
+                <tr>
+                    <td>{{ emp.assignee__username }}</td>
+                    <td>{{ emp.total }}</td>
+                    <td>{{ emp.completed }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">Crear tarea</h3>
+
+<div class="card p-4 shadow-sm">
+
+    <!-- 🔴 MENSAJE DE ERROR -->
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- 📝 TÍTULO -->
+        <input 
+            type="text" 
+            name="title" 
+            class="form-control mb-3" 
+            placeholder="Título de la tarea"
+            required
+        >
+
+        <!-- 📝 DESCRIPCIÓN -->
+        <textarea 
+            name="description" 
+            class="form-control mb-3" 
+            placeholder="Descripción"
+            rows="3"
+        ></textarea>
+
+        <!-- 👥 EMPLEADOS -->
+        <label class="form-label">Asignar a</label>
+        <select name="assignee" class="form-control mb-3" required>
+            <option value="">Seleccionar empleado</option>
+
+            {% for emp in employees %}
+                <option value="{{ emp.id }}">
+                    {{ emp.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- 📁 PROYECTOS -->
+        <label class="form-label">Proyecto (opcional)</label>
+        <select name="project" class="form-control mb-3">
+            <option value="">Sin proyecto</option>
+
+            {% for proj in projects %}
+                <option value="{{ proj.id }}">
+                    {{ proj.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- ⚡ PRIORIDAD -->
+        <label class="form-label">Prioridad</label>
+        <select name="priority" class="form-control mb-3">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <!-- 📅 FECHA -->
+        <label class="form-label">Fecha límite</label>
+        <input 
+            type="date" 
+            name="due_date" 
+            class="form-control mb-4"
+        >
+
+        <!-- 🚀 BOTÓN -->
+        <button class="btn btn-success w-100">
+            Guardar tarea
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

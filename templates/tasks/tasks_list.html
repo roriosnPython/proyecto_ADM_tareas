@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid fade-in">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Tareas</h3>
+
+        {% if request.user.is_manager %}
+        <a href="{% url 'create_task' %}" class="btn btn-primary">
+            + Nueva tarea
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- 🔍 FILTROS -->
+    <form method="GET" class="row g-3 mb-4">
+
+        <!-- buscador -->
+        <div class="col-md-4">
+            <input 
+                type="text" 
+                name="q" 
+                value="{{ request.GET.q }}" 
+                class="form-control"
+                placeholder="Buscar tarea..."
+            >
+        </div>
+
+        <!-- filtro proyecto -->
+        <div class="col-md-4">
+            <select name="project" class="form-select">
+                <option value="">Todos los proyectos</option>
+
+                {% for project in projects %}
+                    <option value="{{ project.id }}" 
+                        {% if selected_project == project.id|stringformat:"s" %}selected{% endif %}>
+                        {{ project.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- botón -->
+        <div class="col-md-2">
+            <button class="btn btn-dark w-100">
+                Filtrar
+            </button>
+        </div>
+
+    </form>
+
+    <!-- 📋 TABLA -->
+    <div class="card p-3">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Título</th>
+                    <th>Proyecto</th>
+                    <th>Asignado</th>
+                    <th>Estado</th>
+                    <th>Prioridad</th>
+                    <th>Fecha</th>
+
+                    {% if request.user.is_manager %}
+                    <th class="text-center">Acciones</th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+
+                    <td>{{ task.title }}</td>
+
+                    <!-- 🆕 PROYECTO -->
+                    <td>
+                        {% if task.project %}
+                            <span class="badge bg-secondary">
+                                {{ task.project.name }}
+                            </span>
+                        {% else %}
+                            <span class="text-muted">Sin proyecto</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ task.assignee.username }}</td>
+
+                    <!-- 🔄 ESTADO -->
+                    <td>
+                        <form method="POST" action="{% url 'change_task_status' task.id %}">
+                            {% csrf_token %}
+
+                            <select name="status" onchange="this.form.submit()" class="form-select form-select-sm">
+
+                                <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>
+                                    Pendiente
+                                </option>
+
+                                <option value="progress" {% if task.status == 'progress' %}selected{% endif %}>
+                                    En progreso
+                                </option>
+
+                                <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>
+                                    Completada
+                                </option>
+
+                            </select>
+                        </form>
+                    </td>
+
+                    <!-- 🎯 PRIORIDAD -->
+                    <td>
+                        {% if task.priority == 'low' %}
+                            <span class="badge bg-success">Baja</span>
+                        {% elif task.priority == 'medium' %}
+                            <span class="badge bg-warning text-dark">Media</span>
+                        {% else %}
+                            <span class="badge bg-danger">Alta</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- 📅 FECHA -->
+                    <td>
+                        {{ task.due_date|default:"Sin fecha" }}
+                    </td>
+
+                    <!-- 🆕 ELIMINAR -->
+                    {% if request.user.is_manager %}
+                    <td class="text-center">
+                        <form method="POST" action="{% url 'delete_task' task.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                    {% endif %}
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">
+                        No hay tareas para este filtro
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTask</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">
+            NexusTask
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-center">
+            <ul class="navbar-nav gap-4">
+                <li class="nav-item"><a class="nav-link">Funcionalidades</a></li>
+                <li class="nav-item"><a class="nav-link">Precios</a></li>
+                <li class="nav-item"><a class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <a href="{% url 'login' %}" class="me-3 text-dark">Iniciar sesión</a>
+            <a href="{% url 'login' %}" class="btn btn-primary">Comenzar</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-6" data-aos="fade-right">
+                <p class="text-primary small">✨ Nueva versión 2.0</p>
+
+                <h1 class="fw-bold display-4">
+                    Organiza tu equipo con 
+                    <span class="highlight">NexusTask</span>
+                </h1>
+
+                <p class="text-muted mt-3">
+                    Gestiona tareas, equipos y productividad en una sola plataforma moderna.
+                </p>
+
+                <div class="mt-4">
+                    <a href="{% url 'login' %}" class="btn btn-primary me-2">
+                        Comenzar gratis
+                    </a>
+
+                    <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#demoModal">
+                        Ver demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-6 text-center" data-aos="fade-left">
+                <img src="{% static 'img/dashboard.png' %}" class="img-fluid shadow rounded">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="py-5 bg-light text-center">
+    <div class="container">
+        <h2 class="fw-bold">Todo lo que necesitas</h2>
+
+        <div class="row mt-5 g-4">
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card p-4 h-100">
+                    <h6 class="fw-bold">Gestión de tareas</h6>
+                    <p class="text-muted ">Organiza y asigna tareas fácilmente.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card p-4 h-100">
+                    <h6 class="fw-bold">Control de equipo</h6>
+                    <p class="text-muted ">Supervisa el trabajo de tus empleados.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="card p-4 h-100">
+                    <h6 class="fw-bold">Escalable</h6>
+                    <p class="text-muted ">Crece junto a tu empresa sin límites.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PLANES -->
+<section class="py-5 text-center">
+    <div class="container">
+        <h2 class="fw-bold">Planes diseñados para cada empresa</h2>
+
+        <div class="row mt-5 g-4">
+
+            <!-- GRATIS -->
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="pricing h-100">
+                    <h5>Básico</h5>
+                    <h2 class="price">$0</h2>
+
+                    <ul class="list-unstyled mt-3">
+                        <li>✔ Hasta 3 usuarios</li>
+                        <li>✔ Funciones limitadas</li>
+                        <li>✔ Gestión básica</li>
+                    </ul>
+
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary w-100 mt-4">
+                        Empezar
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRO -->
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="pricing featured h-100">
+                    <span class="badge bg-primary">Popular</span>
+
+                    <h5>Profesional</h5>
+                    <h2 class="price">$12</h2>
+
+                    <ul class="list-unstyled mt-3">
+                        <li>✔ Hasta 15 usuarios</li>
+                        <li>✔ Dashboard completo</li>
+                        <li>✔ Soporte estándar</li>
+                    </ul>
+
+                    <a href="{% url 'login' %}" class="btn btn-primary w-100 mt-4">
+                        Probar
+                    </a>
+                </div>
+            </div>
+
+            <!-- EMPRESA -->
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="pricing premium h-100">
+                    <h5>Empresa</h5>
+                    <h2 class="price">$49</h2>
+
+                    <ul class="list-unstyled mt-3">
+                        <li>✔ Usuarios ilimitados</li>
+                        <li>✔ Tablets incluidas</li>
+                        <li class="small">• 1 jefe + 5 empleados</li>
+                        <li class="small">• ampliables</li>
+                        <li>✔ Soporte prioritario</li>
+                    </ul>
+
+                    <a href="#" class="btn w-100 mt-4">
+                        Contactar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold text-white">
+            Lleva tu productividad al siguiente nivel
+        </h2>
+
+        <a href="{% url 'login' %}" class="btn btn-light mt-4">
+            Comenzar ahora
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white py-5 text-center">
+    <h5>NexusTask</h5>
+    <p class="small">© 2026</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="demoModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Demo NexusTask</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="{% static 'img/dashboard.png' %}" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+    duration: 800,
+    once: true
+});
+</script>
+
+</body>
+</html>

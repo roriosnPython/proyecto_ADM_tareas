@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container" style="max-width: 600px;">
+
+    <h4 class="fw-bold mb-4">Crear Proyecto</h4>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- nombre -->
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <!-- descripción -->
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea name="description" class="form-control"></textarea>
+        </div>
+
+        <!-- estado -->
+        <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select name="status" class="form-select">
+                <option value="active">Activo</option>
+                <option value="paused">Pausado</option>
+                <option value="completed">Completado</option>
+            </select>
+        </div>
+
+        <!-- fechas -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Inicio</label>
+                <input type="date" name="start_date" class="form-control">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Fin</label>
+                <input type="date" name="end_date" class="form-control">
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-100">
+            Crear proyecto
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

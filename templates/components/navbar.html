@@ -1,0 +1,28 @@
+<div class="navbar bg-white px-4 py-3 d-flex justify-content-between align-items-center">
+
+    <form method="GET" action="{% url 'tasks_list' %}" class="d-flex w-50">
+        <input 
+            type="text" 
+            name="q" 
+            value="{{ request.GET.q }}" 
+            class="form-control me-2 shadow-sm" 
+            placeholder="Buscar tareas..."
+        >
+        <button class="btn btn-primary">Buscar</button>
+    </form>
+
+    <div class="d-flex align-items-center">
+
+        <button class="btn btn-light me-3">
+            🔔
+        </button>
+
+        {% if request.user.is_manager %}
+        <a href="{% url 'create_task' %}" class="btn btn-primary">
+            + Nueva tarea
+        </a>
+        {% endif %}
+
+    </div>
+
+</div>
